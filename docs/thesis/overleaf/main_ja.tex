@@ -4,10 +4,12 @@
 % Overleaf 設定: File -> Settings -> Compiler -> LaTeX / Main document -> main_ja.tex
 % （同階層の latexmkrc により uplatex + dvipdfmx で高速コンパイルされます）
 % ============================================================================
-\documentclass[a4paper,11pt,uplatex,dvipdfmx,openany]{jsreport}
+\documentclass[a4j,10pt,uplatex,dvipdfmx,openany]{jsreport}
 
+% 版面は前輩論文（川﨑・長尾）に準拠：A4，10pt，上50・下40・左25・右35 mm，行間の拡大なし
 \usepackage{geometry}
-\geometry{top=25mm, bottom=25mm, left=25mm, right=25mm, headheight=14pt}
+\geometry{top=50truemm, bottom=40truemm, left=25truemm, right=35truemm, headheight=14pt}
+\addtolength{\textheight}{\topskip}
 
 \usepackage[dvipdfmx]{graphicx}
 \usepackage{amsmath, amssymb, amsthm}
@@ -23,8 +25,7 @@
 \newcounter{alg}[chapter]
 \renewcommand{\thealg}{\thechapter.\arabic{alg}}
 
-% 行間・キャプション調整
-\renewcommand{\baselinestretch}{1.2}
+% 図表・目次などの名称
 \renewcommand{\figurename}{図}
 \renewcommand{\tablename}{表}
 \renewcommand{\contentsname}{目次}

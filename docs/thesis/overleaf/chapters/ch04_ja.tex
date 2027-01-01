@@ -109,7 +109,8 @@
   \centering
   \caption{全体テスト MRR に関するペア幾何平均比および両側 95\% 信頼区間（12 ペア）．}
   \label{tab:ch4_paired_quality}
-  \small
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}lrrp{4.8cm}@{}}
     \toprule
     比較対象（分子／分母） & 幾何平均比 & 95\% 信頼区間 & 統計的解釈 \\
@@ -148,7 +149,7 @@
   \centering
   \caption{全 6 系統の 1 エポック学習時間（12 シード平均$\pm$標準偏差）および主要ペア比（95\% 信頼区間）．}
   \label{tab:ch4_epoch_speed}
-  \small
+  \footnotesize
   \begin{tabular}{@{}lrrr@{}}
     \toprule
     手法／比較項目 & 1 エポック時間 [s] & ペア比（幾何平均） & 両側 95\% 信頼区間 \\
@@ -183,6 +184,7 @@
   \caption{全 6 系統における 1 ステップの処理段階別実行時間（6 シード平均，単位：ms）．}
   \label{tab:ch4_stage_breakdown}
   \small
+  \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}llrrrrrr@{}}
     \toprule
     手法 & バッチ & 負例生成 & H2D 転送 & 順伝播・損失 & 逆伝播 & 更新・初期化 & ステップ合計 \\
