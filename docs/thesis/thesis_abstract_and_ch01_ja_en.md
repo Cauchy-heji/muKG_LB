@@ -60,7 +60,7 @@ KGE モデルは，正しい事実（正例）と誤ったトリプルを予測�
 
 第 3 章では，予備実験および要因分析実験を通じて GPU 並列化におけるサンプリング規則の変更がリンク予測精度に与える影響を分析し，提案手法の設計と実装を詳述する．
 
-第 4 章では，統一した実験条件の下で提案手法と従来手法および他の GPU 化設計を比較評価し，リンク予測精度，1 エポックあたりの学習時間および総学習時間，ならびに各設計要素が精度と計算時間に与える影響を定量的に検証する．
+第 4 章では，統一した実験条件の下で提案手法を含む，サンプリング規則の異なる複数の GPU 並列手法と従来手法を比較評価し，リンク予測精度，1 エポックあたりの学習時間および総学習時間，ならびに各設計要素が精度と計算時間に与える影響を定量的に検証する．
 
 第 5 章では，学習時の負例に対する重み付けの分析を通じてサンプリング規則の違いが精度に影響する仕組みを考察するとともに，関連研究との比較および本研究の適用範囲や実験条件上の制約について議論する．
 
@@ -122,7 +122,7 @@ Chapter 2 covers Knowledge Graph Embedding training and negative sampling method
 
 Chapter 3 analyzes how altering sampling rules during GPU parallelization affects link prediction accuracy via preliminary and ablation experiments, and details the design and implementation of the proposed method.
 
-Chapter 4 evaluates the proposed method against the conventional method and other GPU parallelization designs under unified experimental conditions, quantitatively assessing link prediction accuracy, per-epoch training time, total training time, and how each design element affects accuracy and runtime.
+Chapter 4 compares the conventional method with multiple GPU-parallel methods that use different sampling rules, including the proposed method, under unified experimental conditions, quantitatively assessing link prediction accuracy, per-epoch training time, total training time, and how each design element affects accuracy and runtime.
 
 Chapter 5 examines how differences in sampling rules affect accuracy through an analysis of training weights assigned to negative examples, compares the findings with related work, and discusses the applicability scope and experimental-condition constraints of this study.
 
