@@ -95,7 +95,7 @@ Sun 等提出的 **RotatE** `[Sun2019]` 引入了自对抗负例采样加权，�
 
 ### 2.4.2 KGE 训练加速与系统优化相关研究
 
-面向单机/单 GPU 的现代 PyTorch KGE 代表库包括 **PyKEEN 1.0** `[Ali2021]` 与 **LibKGE** `[Broscheit2020]`，二者注重可复现实验管理与模块化基准对比，并支持 PyTorch 张量负例生成（例如 PyKEEN 的 `BasicNegativeSampler` 及可选集合/布隆过滤器 `BloomFilterer`），但并不以拆解 $\mu$KG GPU 化中采样规则变更对精度的影响或分析自对抗损失下头尾混在与严格过滤的权衡为研究主题。
+面向单机/单 GPU 的现代 PyTorch KGE 代表库包括 **PyKEEN** `[Ali2021]` 与 **LibKGE** `[Broscheit2020]`，二者注重可复现实验管理与模块化基准对比，并支持 PyTorch 张量负例生成（例如 PyKEEN 现行公开实现中的 `BasicNegativeSampler` 及可选集合/布隆过滤器 `BloomFilterer`），但并不以拆解 $\mu$KG GPU 化中采样规则变更对精度的影响或分析自对抗损失下头尾混在与严格过滤的权衡为研究主题。
 
 面向超大规模图谱的代表性加速框架包括 **PyTorch-BigGraph** `[Lerer2019]` 与 **DGL-KE** `[Zheng2020]`，二者通过组内共享负例减少数据搬运并将评分组织为批量矩阵运算；但 DGL-KE 明确采用 CPU 采样，且组内共享改变了逐正例负例的相关性。**SMORE** `[Ren2022]` 面向大规模多跳查询推理提出批内共享与双向拒绝采样（其“双向”指查询正反探索方向，不同于本文单正例内混合头尾）。**Marius** `[Mohoney2021]` 与 **MariusGNN** `[Waleffe2023]` 面向超出单卡显存的巨图优化磁盘分区缓存与流水线。近年 **$\mathrm{GE}^2$** `[Zheng2024]`（SIGMOD 2024）进一步提出了支持多种负例采样算法的统一执行模型、GPU 卸载机制及 CPU–多 GPU 数据交换调度算法（COVER）。这些工作共同确立了批量张量化、GPU 卸载以及效率-精度联合评价的系统研究范式。
 
