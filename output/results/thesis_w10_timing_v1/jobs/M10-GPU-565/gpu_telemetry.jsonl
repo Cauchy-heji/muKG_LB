@@ -1,0 +1,12 @@
+{"epoch": 1, "phase": "before_warmup", "device": "2027/01/01 23:41:12.211, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 47, 44.89, 1725, 6800, 0, 266", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 1, "phase": "after_warmup", "device": "2027/01/01 23:41:15.392, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 56, 167.16, 2010, 6800, 99, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 2, "phase": "before_measured", "device": "2027/01/01 23:41:15.513, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 53, 157.26, 2010, 6800, 49, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 2, "phase": "after_measured", "device": "2027/01/01 23:41:18.569, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 58, 165.74, 2010, 6800, 99, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 3, "phase": "before_measured", "device": "2027/01/01 23:41:18.696, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 55, 155.74, 2010, 6800, 36, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 3, "phase": "after_measured", "device": "2027/01/01 23:41:21.748, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 60, 163.73, 1995, 6800, 99, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 4, "phase": "before_measured", "device": "2027/01/01 23:41:21.869, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 57, 153.66, 1995, 6800, 31, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 4, "phase": "after_measured", "device": "2027/01/01 23:41:24.948, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 60, 164.47, 1995, 6800, 99, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 5, "phase": "before_measured", "device": "2027/01/01 23:41:25.112, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 57, 154.40, 1995, 6800, 30, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 5, "phase": "after_measured", "device": "2027/01/01 23:41:28.192, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 62, 169.23, 1995, 6800, 99, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 6, "phase": "before_measured", "device": "2027/01/01 23:41:28.331, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 59, 149.93, 1995, 6800, 53, 3202", "compute_pids": "2673018", "other_pids": []}
+{"epoch": 6, "phase": "after_measured", "device": "2027/01/01 23:41:31.384, GPU-0bd13d63-b466-1f0b-ce46-481d3e6ec720, 62, 170.36, 1995, 6800, 99, 3202", "compute_pids": "2673018", "other_pids": []}
