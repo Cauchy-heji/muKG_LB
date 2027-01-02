@@ -1,0 +1,32 @@
+{
+  "analysis_byte_identical": true,
+  "complete_tasks": 27,
+  "derived_tables_and_figures_byte_identical": true,
+  "first_attempts": 27,
+  "freeze_sha256": "25dd6455a7dee51bfe4481a7e355e9c048dca0fd89b3b4d468bdc92c4c38e372",
+  "initial_weights_and_batch_orders_match": true,
+  "metric_absolute_tolerance": 1e-12,
+  "paired_statistics_recomputed": true,
+  "quality_tasks": 9,
+  "recorded_external_compute_pids": false,
+  "reproduced_files": [
+    "summary.json",
+    "REPORT.md",
+    "FINAL_REPORT.md",
+    "quality_by_seed.csv",
+    "group_summary.csv",
+    "paired_quality_ratios.csv",
+    "validation_vs_training_time.png",
+    "validation_vs_training_time.svg",
+    "validation_vs_wall_time.png",
+    "validation_vs_wall_time.svg",
+    "test_mrr_by_direction.png",
+    "test_mrr_by_direction.svg",
+    "paired_quality_ratios.png",
+    "paired_quality_ratios.svg"
+  ],
+  "serial_worker_order_verified": true,
+  "status": "passed",
+  "test_rank_files": 9,
+  "validation_rank_files": 900
+}
