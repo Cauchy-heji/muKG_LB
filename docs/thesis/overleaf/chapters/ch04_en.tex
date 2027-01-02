@@ -49,7 +49,7 @@ To eliminate interference from synchronization barriers during throughput measur
   \item Stage-Synchronized Step Breakdown (36 runs): All six methods were profiled in separate processes across 6 independent seeds (541--546) with GPU synchronization barriers before and after negative generation, H2D transfer, forward/loss, backward pass, and optimizer update, aggregating full batches (54 per epoch) and the short batch (1 per epoch) separately.
 \end{enumerate}
 
-Within each paired seed, initial embedding weights and per-epoch positive mini-batch orders were strictly matched across methods. For primary accuracy and speed comparisons, we formed per-seed ratios, computed the mean and two-sided 95\% $t$-confidence interval ($df = 11$) on the natural-log scale, and exponentiated back to obtain paired geometric mean ratios and 95\% confidence intervals. The primary accuracy comparison, fixed before the evaluation, is between Proposed Method~3, which had the highest mean validation MRR in the factorial experiment, and the conventional method. The accuracy comparison between Proposed Method~2 and the conventional method is a secondary comparison that was also specified in advance. The speed ratios between Proposed Method~2 and the conventional method and between Proposed Methods~3 and~2 were computed with the same procedure after the results were finalized.
+Within each paired seed, initial embedding weights and per-epoch positive mini-batch orders were strictly matched across methods. For primary accuracy and speed comparisons, we formed per-seed ratios and report their paired geometric mean over the 12 seeds. For accuracy comparisons, we also report two-sided 95\% $t$-confidence intervals ($df = 11$) computed on the natural-log scale and exponentiated back. For speed, we report the standard deviation of the epoch time. The primary accuracy comparison, fixed before the evaluation, is between Proposed Method~3, which had the highest mean validation MRR in the factorial experiment, and the conventional method. The accuracy comparison between Proposed Method~2 and the conventional method is a secondary comparison that was also specified in advance. The speed ratios between Proposed Method~2 and the conventional method and between Proposed Methods~3 and~2 were computed with the same procedure after the results were finalized.
 
 Separately from these four stages, we conducted a supplementary experiment on the link prediction accuracy of Proposed Method~2 (CPU). It used the same settings as Stages~1 and~2 and the same 12 seeds (501--512), with 12 training runs and 12 test evaluations under an independently frozen protocol. Initial parameters and positive mini-batch orders were matched to those of the conventional method and Proposed Method~2 (GPU).
 
@@ -146,32 +146,32 @@ Table~\ref{tab:ch4_epoch_speed} presents the full-epoch training times (12-seed 
 
 \begin{table}[tb]
   \centering
-  \caption{Full-epoch training time across all six methods (12-seed mean $\pm$ SD) and paired speedup ratios (95\% CI).}
+  \caption{Full-epoch training time across all six methods (12-seed mean $\pm$ SD) and paired speedup ratios.}
   \label{tab:ch4_epoch_speed}
   \small
-  \begin{tabular}{@{}lrrr@{}}
+  \begin{tabular}{@{}lrr@{}}
     \toprule
-    Method / Comparison & Epoch Time [s] & Paired Ratio & 95\% CI \\
+    Method / Comparison & Epoch Time [s] & Paired Ratio \\
     \midrule
-    Conventional (CPU, sync.\ reference) & 25.242 $\pm$ 0.404 & --- & --- \\
-    Proposed Method~3 (CPU, 10 threads) & 13.320 $\pm$ 0.179 & --- & --- \\
-    Proposed Method~2 (CPU, 10 threads) & 10.630 $\pm$ 0.098 & --- & --- \\
-    Proposed Method~3 (GPU, deduplicated) & 3.649 $\pm$ 0.006 & --- & --- \\
-    Proposed Method~1 (GPU, duplicates allowed) & 3.002 $\pm$ 0.004 & --- & --- \\
-    Proposed Method~2 (GPU, duplicates allowed) & \textbf{2.992 $\pm$ 0.005} & --- & --- \\
+    Conventional (CPU, sync.\ reference) & 25.242 $\pm$ 0.404 & --- \\
+    Proposed Method~3 (CPU, 10 threads) & 13.320 $\pm$ 0.179 & --- \\
+    Proposed Method~2 (CPU, 10 threads) & 10.630 $\pm$ 0.098 & --- \\
+    Proposed Method~3 (GPU, deduplicated) & 3.649 $\pm$ 0.006 & --- \\
+    Proposed Method~1 (GPU, duplicates allowed) & 3.002 $\pm$ 0.004 & --- \\
+    Proposed Method~2 (GPU, duplicates allowed) & \textbf{2.992 $\pm$ 0.005} & --- \\
     \midrule
-    End-to-End Speedup: Conv.\ (CPU) / Proposed~2 (GPU) & --- & \textbf{8.4368$\times$} & $[8.3489,\ 8.5255]$ \\
-    End-to-End Speedup: Conv.\ (CPU) / Proposed~3 (GPU) & --- & 6.9167$\times$ & $[6.8513,\ 6.9827]$ \\
-    Matched-Rule GPU Speedup: Proposed~2 CPU / GPU & --- & \textbf{3.5532$\times$} & $[3.5312,\ 3.5753]$ \\
-    Matched-Rule GPU Speedup: Proposed~3 CPU / GPU & --- & 3.6499$\times$ & $[3.6174,\ 3.6828]$ \\
-    Deduplication Cost: Proposed~3 (GPU) / Proposed~2 (GPU) & --- & 1.2198$\times$ & $[1.2179,\ 1.2216]$ \\
+    End-to-End Speedup: Conv.\ (CPU) / Proposed~2 (GPU) & --- & \textbf{8.44$\times$} \\
+    End-to-End Speedup: Conv.\ (CPU) / Proposed~3 (GPU) & --- & 6.92$\times$ \\
+    Matched-Rule GPU Speedup: Proposed~2 CPU / GPU & --- & \textbf{3.55$\times$} \\
+    Matched-Rule GPU Speedup: Proposed~3 CPU / GPU & --- & 3.65$\times$ \\
+    Deduplication Cost: Proposed~3 (GPU) / Proposed~2 (GPU) & --- & 1.22$\times$ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Table~\ref{tab:ch4_epoch_speed} shows that Proposed Method~2 reduces full-epoch time from 25.242\,s to 2.992\,s (SD 0.005\,s), achieving an 8.44$\times$ paired speedup (95\% CI $[8.3489, 8.5255]$). This speedup decomposes into two stages: PyTorch CPU tensorization (25.242\,s $\rightarrow$ 10.630\,s) and matched-rule GPU parallel execution (10.630\,s $\rightarrow$ 2.992\,s, paired 3.55$\times$, 95\% CI $[3.5312, 3.5753]$); the overall 8.44$\times$ equals the product of the two stage speedups. Moreover, Proposed Method~2 (2.992\,s) matches Proposed Method~1 (3.002\,s), confirming that locking a per-positive direction mask adds zero measurable runtime overhead.
+Table~\ref{tab:ch4_epoch_speed} shows that Proposed Method~2 reduces full-epoch time from 25.242\,s to 2.992\,s (SD 0.005\,s), achieving an 8.44$\times$ paired speedup. This speedup decomposes into two stages: PyTorch CPU tensorization (25.242\,s $\rightarrow$ 10.630\,s) and matched-rule GPU parallel execution (10.630\,s $\rightarrow$ 2.992\,s, paired 3.55$\times$); the overall 8.44$\times$ equals the product of the two stage speedups. Moreover, Proposed Method~2 (2.992\,s) matches Proposed Method~1 (3.002\,s), confirming that locking a per-positive direction mask adds zero measurable runtime overhead.
 
-By contrast, enforcing within-positive deduplication in Proposed Method~3 (GPU) slows each epoch to 3.649\,s---a +21.98\% overhead (ratio 1.2198, $[1.2179, 1.2216]$) relative to Proposed Method~2 (GPU)---while lowering the end-to-end speedup to 6.92$\times$. Combined with the absence of clear accuracy gain in Section~\ref{subsec:ch4_dedup_stability}, Proposed Method~2 offers the better accuracy--efficiency trade-off.
+By contrast, enforcing within-positive deduplication in Proposed Method~3 (GPU) slows each epoch to 3.649\,s---a +21.98\% overhead relative to Proposed Method~2 (GPU)---while lowering the end-to-end speedup to 6.92$\times$. Combined with the absence of clear accuracy gain in Section~\ref{subsec:ch4_dedup_stability}, Proposed Method~2 offers the better accuracy--efficiency trade-off.
 
 \subsection{Stage-Level Breakdown and GPU Memory Usage}
 \label{subsec:ch4_stage_breakdown}
@@ -229,7 +229,7 @@ In Section~\ref{subsec:conventional_bottleneck}, we observed that overlapping CP
 
 Figure~\ref{fig:ch4_dataloader_strong_baseline}(a) shows that Proposed Method~2 (GPU) (2.988\,s) outperforms synchronous execution (0 workers) by 8.67$\times$ (pre-built set, 25.911\,s) to 9.16$\times$ (upstream $\mu$KG, 27.366\,s) and moderate multiprocessing (4 workers) by 2.26$\times$ (6.760\,s) to 2.49$\times$ (7.448\,s). Even against the strong baseline saturated at 8--10 workers, Proposed Method~2 (GPU) remains 1.39$\times$--1.40$\times$ faster than the pre-built set variant (4.162\,s at 8 workers; 4.197\,s at 10 workers).
 
-For upstream $\mu$KG with 10 workers, we additionally ran a separate measurement that directly uses the original $\mu$KG negative-generation code, with 12 independent seeds (561--572) and 5 timed epochs each. The epoch time was 4.447\,s (SD 0.049\,s), and Proposed Method~2 (GPU, 2.992\,s) was faster by a paired geometric mean of 1.49$\times$ (95\% CI $[1.4752,\ 1.4978]$). The workers were reused across epochs in this measurement; when they are restarted every epoch as in the original implementation, the ratio is 1.64$\times$. The 4.551\,s in Table~\ref{tab:dataloader_scaling} and Figure~\ref{fig:ch4_dataloader_strong_baseline} is the 3-epoch measurement, which is used for the wait-time analysis below.
+For upstream $\mu$KG with 10 workers, we additionally ran a separate measurement that directly uses the original $\mu$KG negative-generation code, with 12 independent seeds (561--572) and 5 timed epochs each. The epoch time was 4.447\,s (SD 0.049\,s), and Proposed Method~2 (GPU, 2.992\,s) was faster by a paired geometric mean of 1.49$\times$. The workers were reused across epochs in this measurement; when they are restarted every epoch as in the original implementation, the ratio is 1.64$\times$. The 4.551\,s in Table~\ref{tab:dataloader_scaling} and Figure~\ref{fig:ch4_dataloader_strong_baseline} is the 3-epoch measurement, which is used for the wait-time analysis below.
 
 Interpreted through Amdahl's Law in Figure~\ref{fig:ch4_dataloader_strong_baseline}(b), the fixed GPU model compute floor (forward + backward + Adam) is $\sim$2.65\,s/epoch regardless of worker count, capping the theoretical maximum speedup over the saturated strong baseline (4.162--4.551\,s) at 1.57$\times$--1.72$\times$ even for an infinitely fast sampler. The exposed overhead differs among the three saturated strong baselines: 1.51\,s for the pre-built set variant with 8 workers, 1.55\,s for the same variant with 10 workers, and 1.90\,s for upstream $\mu$KG with 10 workers. Proposed Method~2 (GPU) cuts this 1.51--1.90\,s down to $\sim$0.34\,s (a 4.5$\times$--5.6$\times$ reduction), recovering $\sim$78\%--82\% of all theoretically recoverable wait time while requiring zero extra CPU worker processes, eliminating host-RAM replication of $\mathcal{T}_{\mathrm{train}}$, and reducing epoch-time jitter from SD 0.171\,s (10 workers) down to 0.005\,s.
 

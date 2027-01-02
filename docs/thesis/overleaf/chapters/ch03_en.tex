@@ -24,7 +24,7 @@ Under the shared standard setting in Table~\ref{tab:exp_setup} (FB15k-237, 250-d
 \end{enumerate}
 In all three groups, model computation (forward pass, backward pass, and parameter updates) ran on the GPU, and within each paired seed the initial parameters and positive mini-batch order were identical. Training ran for a fixed budget of 1,000 epochs with full validation every 10 epochs; the checkpoint achieving the highest overall validation MRR was selected and evaluated once on the test split strictly to confirm on the final metric that the degradation relative to the conventional method is real and consistent across CPU and GPU. This exploratory diagnostic was never used for hyperparameter tuning, and the subsequent $2 \times 2$ design selection in Section~\ref{sec:factorial_ablation} was strictly isolated to validation MRR on disjoint seeds without touching the test split.
 
-To quantify relative accuracy and speedup across paired random seeds $s = 1, \dots, n$, let $r_s$ denote the within-seed ratio of a target metric (test MRR or per-epoch runtime). On the log-ratio scale $x_s = \ln r_s$, we report the paired geometric mean ratio $\exp(\bar{x})$ and two-sided 95\% $t$-confidence interval (with $n - 1$ degrees of freedom) as
+To quantify relative accuracy and speedup across paired random seeds $s = 1, \dots, n$, let $r_s$ denote the within-seed ratio of a target metric (test MRR or per-epoch runtime). On the log-ratio scale $x_s = \ln r_s$, we report the paired geometric mean ratio $\exp(\bar{x})$ and, for accuracy comparisons only, the two-sided 95\% $t$-confidence interval (with $n - 1$ degrees of freedom) as
 \begin{equation}
   \text{Paired Geometric Mean Ratio} = \exp(\bar{x}), \qquad
   \text{95\% CI} = \exp\!\left(\bar{x} \pm t_{0.975,\,n-1}\frac{s_x}{\sqrt{n}}\right),
@@ -55,8 +55,8 @@ Table~\ref{tab:prelim_results} summarizes the 3-seed test accuracy, 5-seed per-e
     \multicolumn{3}{@{}l}{Test MRR: Proposed Method~1 (GPU) / Conventional (CPU)} & \multicolumn{2}{r}{0.9226} & $[0.9097,\ 0.9358]$ \\
     \multicolumn{3}{@{}l}{Test MRR: Proposed Method~1 (CPU) / Conventional (CPU)} & \multicolumn{2}{r}{0.9196} & $[0.9047,\ 0.9346]$ \\
     \multicolumn{3}{@{}l}{Test MRR: Proposed Method~1 (GPU) / Proposed Method~1 (CPU)} & \multicolumn{2}{r}{1.0033} & $[0.9943,\ 1.0124]$ \\
-    \multicolumn{3}{@{}l}{Epoch Speedup: Conventional (CPU) / Proposed Method~1 (GPU)} & \multicolumn{2}{r}{8.453} & $[8.279,\ 8.630]$ \\
-    \multicolumn{3}{@{}l}{Epoch Speedup: Proposed Method~1 (CPU) / Proposed Method~1 (GPU)} & \multicolumn{2}{r}{3.493} & $[3.456,\ 3.530]$ \\
+    \multicolumn{3}{@{}l}{Epoch Speedup: Conventional (CPU) / Proposed Method~1 (GPU)} & \multicolumn{2}{r}{8.45} & --- \\
+    \multicolumn{3}{@{}l}{Epoch Speedup: Proposed Method~1 (CPU) / Proposed Method~1 (GPU)} & \multicolumn{2}{r}{3.49} & --- \\
     \bottomrule
   \end{tabular}
 \end{table}
