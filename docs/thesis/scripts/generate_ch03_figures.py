@@ -63,7 +63,8 @@ def make_fig3_1(lang: str):
         [0.293446, 0.214451, 0.372442],
         [0.294422, 0.215505, 0.373339],
     ])
-    colors = ["#475569", "#D97706", "#0D9488"]
+    # Same colour per method as Chapters 4-5; the CPU version of Proposed Method 1 is a lighter tint.
+    colors = ["#475569", "#FBBF24", "#D97706"]
 
     x = np.arange(len(categories))
     w = 0.25
@@ -91,7 +92,7 @@ def make_fig3_1(lang: str):
     ratios = [0.922624, 0.919569, 1.003322]
     ci_lo = [0.909673, 0.904741, 0.994345]
     ci_hi = [0.935760, 0.934641, 1.012381]
-    pt_colors = ["#0D9488", "#D97706", "#2563EB"]
+    pt_colors = ["#D97706", "#FBBF24", "#1E293B"]
     y_pos = np.array([2, 1, 0])
 
     ax2.axvline(1.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
@@ -169,7 +170,7 @@ def make_fig3_2(lang: str):
         [0.290606, 0.191874, 0.389339],
         [0.290712, 0.191938, 0.389485],
     ])
-    colors = ["#94A3B8", "#64748B", "#2563EB", "#0D9488"]
+    colors = ["#D97706", "#F59E0B", "#0D9488", "#2563EB"]
 
     x = np.arange(len(categories))
     w = 0.19
@@ -198,7 +199,7 @@ def make_fig3_2(lang: str):
     ratios = [1.091699, 1.001132, 0.998458]
     ci_lo = [1.084705, 0.996887, 0.986133]
     ci_hi = [1.098738, 1.005395, 1.010938]
-    pt_colors = ["#2563EB", "#0D9488", "#64748B"]
+    pt_colors = ["#1E293B", "#1E293B", "#1E293B"]  # effects, not methods
     y_pos = np.array([2, 1, 0])
 
     ax2.axvline(1.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
