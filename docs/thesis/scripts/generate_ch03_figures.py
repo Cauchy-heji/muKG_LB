@@ -38,8 +38,8 @@ def make_fig3_1(lang: str):
         categories = ["全体", "頭側予測", "尾側予測"]
         ax1_title = "(a) テスト MRR"
         ax1_ylabel = "テスト MRR"
-        ax2_title = "(b) ペア幾何平均比（95% 信頼区間）"
-        ax2_xlabel = "テスト MRR 比"
+        ax2_title = "(b) ペア幾何平均比（3 シードの最小～最大）"
+        ax2_xlabel = "テスト MRR 比 [%]"
         comp_labels = [
             "提案手法①（GPU 版）\n／従来手法（CPU）",
             "提案手法①（CPU 版）\n／従来手法（CPU）",
@@ -50,8 +50,8 @@ def make_fig3_1(lang: str):
         categories = ["Overall", "Head", "Tail"]
         ax1_title = "(a) Test MRR"
         ax1_ylabel = "Test MRR"
-        ax2_title = "(b) Paired Geometric Mean Ratios (95% CI)"
-        ax2_xlabel = "Test MRR Ratio"
+        ax2_title = "(b) Paired Mean Ratios (Min–Max, 3 Seeds)"
+        ax2_xlabel = "Test MRR Ratio [%]"
         comp_labels = [
             "Proposed 1 (GPU)\n/ Conventional (CPU)",
             "Proposed 1 (CPU)\n/ Conventional (CPU)",
@@ -89,28 +89,29 @@ def make_fig3_1(lang: str):
     ax1.set_title(ax1_title, fontproperties=fp(lang, 10, "bold"), pad=10, color="#0F172A")
 
     # Right panel: forest plot
-    ratios = [0.922624, 0.919569, 1.003322]
-    ci_lo = [0.909673, 0.904741, 0.994345]
-    ci_hi = [0.935760, 0.934641, 1.012381]
+    # Geometric mean, minimum and maximum over seeds 101-103 [%] (prelim/paired_quality_ratios.csv)
+    ratios = [92.26, 91.96, 100.33]
+    r_min = [91.84, 91.43, 100.01]
+    r_max = [92.85, 92.61, 100.73]
     pt_colors = ["#D97706", "#FBBF24", "#1E293B"]
     y_pos = np.array([2, 1, 0])
 
-    ax2.axvline(1.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
+    ax2.axvline(100.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
 
-    for yp, r, lo, hi, col in zip(y_pos, ratios, ci_lo, ci_hi, pt_colors):
+    for yp, r, lo, hi, col in zip(y_pos, ratios, r_min, r_max, pt_colors):
         ax2.errorbar(
             r, yp, xerr=[[r - lo], [hi - r]],
             fmt="o", color=col, ecolor=col, elinewidth=2.0, capsize=4.5, markersize=6.5, zorder=4
         )
         ax2.text(
-            r, yp + 0.19, f"{r:.4f} [{lo:.4f}, {hi:.4f}]",
+            r, yp + 0.19, f"{r:.2f}% ({lo:.2f}–{hi:.2f})",
             ha="center", va="bottom", fontproperties=fp(lang, 8.0), color="#0F172A"
         )
 
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(comp_labels, fontproperties=fp(lang, 8.5))
     ax2.set_xlabel(ax2_xlabel, fontproperties=fp(lang, 9.5))
-    ax2.set_xlim(0.888, 1.045)
+    ax2.set_xlim(88.8, 104.5)
     ax2.set_ylim(-0.55, 2.60)
     ax2.grid(axis="x", linestyle=":", alpha=0.5, zorder=0)
     ax2.spines["top"].set_visible(False)
@@ -139,8 +140,8 @@ def make_fig3_2(lang: str):
         categories = ["全体", "頭側予測", "尾側予測"]
         ax1_title = "(a) 最良検証 MRR"
         ax1_ylabel = "最良検証 MRR"
-        ax2_title = "(b) 主効果・交互作用（95% 信頼区間）"
-        ax2_xlabel = "効果比（幾何平均比）"
+        ax2_title = "(b) 主効果・交互作用（3 シードの最小～最大）"
+        ax2_xlabel = "効果比（幾何平均）[%]"
         eff_labels = [
             "置換方針の主効果\n（単方向／混在）",
             "重複排除の主効果\n（排除／許容）",
@@ -156,8 +157,8 @@ def make_fig3_2(lang: str):
         categories = ["Overall", "Head", "Tail"]
         ax1_title = "(a) Best Validation MRR"
         ax1_ylabel = "Best Validation MRR"
-        ax2_title = "(b) Main Effects and Interaction (95% CI)"
-        ax2_xlabel = "Effect Ratio (Geometric Mean)"
+        ax2_title = "(b) Main Effects and Interaction (Min–Max, 3 Seeds)"
+        ax2_xlabel = "Effect Ratio (Geometric Mean) [%]"
         eff_labels = [
             "Replacement Policy\n(Single / Mixed)",
             "Deduplication\n(Unique / Dup-Allowed)",
@@ -196,27 +197,28 @@ def make_fig3_2(lang: str):
     ax1.set_title(ax1_title, fontproperties=fp(lang, 10, "bold"), pad=10, color="#0F172A")
 
     # Right panel: effects forest plot
-    ratios = [1.091699, 1.001132, 0.998458]
-    ci_lo = [1.084705, 0.996887, 0.986133]
-    ci_hi = [1.098738, 1.005395, 1.010938]
+    # Geometric mean, minimum and maximum over seeds 401-403 [%] (factorial/validation_by_seed.csv)
+    ratios = [109.17, 100.11, 99.85]
+    r_min = [108.85, 99.96, 99.35]
+    r_max = [109.36, 100.30, 100.35]
     pt_colors = ["#1E293B", "#1E293B", "#1E293B"]  # effects, not methods
     y_pos = np.array([2, 1, 0])
 
-    ax2.axvline(1.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
-    for yp, r, lo, hi, col in zip(y_pos, ratios, ci_lo, ci_hi, pt_colors):
+    ax2.axvline(100.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
+    for yp, r, lo, hi, col in zip(y_pos, ratios, r_min, r_max, pt_colors):
         ax2.errorbar(
             r, yp, xerr=[[r - lo], [hi - r]],
             fmt="o", color=col, ecolor=col, elinewidth=2.0, capsize=4.5, markersize=6.5, zorder=4
         )
         ax2.text(
-            r, yp + 0.19, f"{r:.4f} [{lo:.4f}, {hi:.4f}]",
+            r, yp + 0.19, f"{r:.2f}% ({lo:.2f}–{hi:.2f})",
             ha="center", va="bottom", fontproperties=fp(lang, 8.0), color="#0F172A"
         )
 
     ax2.set_yticks(y_pos)
     ax2.set_yticklabels(eff_labels, fontproperties=fp(lang, 8.6))
     ax2.set_xlabel(ax2_xlabel, fontproperties=fp(lang, 9.5))
-    ax2.set_xlim(0.962, 1.132)
+    ax2.set_xlim(96.2, 113.2)
     ax2.set_ylim(-0.55, 2.55)
     ax2.grid(axis="x", linestyle=":", alpha=0.5, zorder=0)
     ax2.spines["top"].set_visible(False)
