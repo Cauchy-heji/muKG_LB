@@ -418,7 +418,7 @@ TransE 距离度量与采样计时条件（2026-12-10 Git 历史核实）：
 - [x] 重新编译 5.4 节修改后的全文 PDF：53 页，0 报错，概要在一页内；遗留表 4.3 超宽和页面不是 A4，见 5.5 节（2026-12-25）。
 - [x] 5.5 节 A1（英文 Abstract）已改为 286 词（2026-12-25）。
 - [x] 10 进程补测完成并判读，论文的 1.52 倍更新为 1.49 倍（2027-01-02）。
-- [ ] 用户决定是否把两份新数据合并到 `main`：`output/results/thesis_w10_timing_v1/`（分支 `exp/w10-timing`）和 `output/results/thesis_ch03_seed_values_v1/`（分支 `exp/ch03-seed-values`）。
+- [x] 两份新数据已合并到 `main`（2027-01-02 用户同意）：`output/results/thesis_w10_timing_v1/`（来自 `exp/w10-timing`）和 `output/results/thesis_ch03_seed_values_v1/`（来自 `exp/ch03-seed-values`）。
 - [ ] PPT 大纲和线框稿（`docs/thesis/slides/`，未纳入 git）里的 1.52 倍、1.39–1.52 倍、4.551 s 和 2.988 s 要改成补测的数字。
 - [x] 5.5 节 C2～C5 已改（2027-01-02）。
 - [x] 5.5 节 C1：最难读的 3 段已拆（2027-01-02）。
