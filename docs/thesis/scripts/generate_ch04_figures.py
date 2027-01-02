@@ -385,7 +385,7 @@ def make_fig4_4(lang: str, dl_bench: dict):
         bar_labels = ["同期\n(w=0)", "事前構築\n(w=4)", "事前構築\n(w=8)", "事前構築\n(w=10)", "元構成\n(w=10)", "提案② GPU\n(w=0)"]
         lbl_gpu_step = "GPU モデル計算（順伝播・逆伝播・更新）"
         lbl_wait = "露出データ待機／サンプリング残余"
-        ann_sat = "10 コア飽和\n（提案②比 1.39〜1.52 倍遅い）"
+        ann_sat = "10 コア飽和"
     else:
         l_clean = "DataLoader (Pre-built Set)"
         l_raw = r"DataLoader (Upstream $\mu$KG)"
@@ -399,7 +399,7 @@ def make_fig4_4(lang: str, dl_bench: dict):
         bar_labels = ["Sync\n(w=0)", "Pre-built\n(w=4)", "Pre-built\n(w=8)", "Pre-built\n(w=10)", "Upstream\n(w=10)", "Proposed 2\nGPU (w=0)"]
         lbl_gpu_step = "GPU Model Compute (Fwd + Bwd + Adam)"
         lbl_wait = "Exposed Data-Wait / Sampling Overhead"
-        ann_sat = "10-Core Saturation\n(1.39x-1.52x slower)"
+        ann_sat = "10-Core Saturation"
 
     ax1.plot(cw, ct, "o-", color="#2563EB", linewidth=2.0, markersize=6, label=l_clean, zorder=4)
     ax1.plot(rw, rt, "s--", color="#D97706", linewidth=1.8, markersize=6, label=l_raw, zorder=4)

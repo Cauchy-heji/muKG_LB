@@ -4,7 +4,7 @@
 \section{Introduction}
 \label{sec:ch5_intro}
 
-The large-scale comparative evaluation in Chapter~\ref{ch:evaluation} established that mixing head and tail negative examples within each positive example degrades overall test MRR by 8.25\% (and tail MRR by 9.70\%), whereas Proposed Method~2 (GPU) preserves conventional accuracy (paired ratio 0.9987) while accelerating per-epoch training by 8.44$\times$ over the synchronous baseline and by 1.39$\times$--1.52$\times$ even over a saturated \texttt{DataLoader} strong baseline.
+The large-scale comparative evaluation in Chapter~\ref{ch:evaluation} established that mixing head and tail negative examples within each positive example degrades overall test MRR by 8.25\% (and tail MRR by 9.70\%), whereas Proposed Method~2 (GPU) preserves conventional accuracy (paired ratio 0.9987) while accelerating per-epoch training by 8.44$\times$ over the synchronous baseline and by 1.39$\times$--1.49$\times$ even over a saturated \texttt{DataLoader} strong baseline.
 
 This chapter interprets those findings and defines their boundaries. Section~\ref{sec:ch5_mechanism} analyzes fixed-parameter self-adversarial weight distributions and effective sample size (ESS) to examine the mechanism by which mixed sampling degrades accuracy and why deduplication has minimal impact. Section~\ref{sec:ch5_related} contrasts our design with RotatE and modern KGE frameworks to distill reusable design principles for GPU negative sampling. Section~\ref{sec:ch5_validity} details applicability scope, engineering scalability limits, and threats to validity, and Section~\ref{sec:ch5_summary} concludes the chapter.
 
