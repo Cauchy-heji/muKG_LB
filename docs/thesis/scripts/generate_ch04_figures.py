@@ -2,7 +2,6 @@
 """Generate publication-grade Chapter 4 figures (JA and EN, 300 DPI) from frozen JSON data."""
 from pathlib import Path
 import json
-import math
 import statistics
 import matplotlib
 matplotlib.use("Agg")
@@ -41,7 +40,7 @@ def load_all_data():
 
 
 def make_fig4_1(lang: str, recomp: list, summary: dict):
-    """Fig 4.1: 12-seed Test MRR (Overall / Head / Tail) & paired geometric mean ratios (95% CI)."""
+    """Fig 4.1: 12-seed Test MRR (Overall / Head / Tail) & paired geometric mean ratios (min-max over seeds)."""
     fig, (ax1, ax2) = plt.subplots(
         1, 2, figsize=(11.8, 4.6), dpi=300,
         gridspec_kw={"width_ratios": [1.22, 1.0], "wspace": 0.44}
@@ -61,8 +60,8 @@ def make_fig4_1(lang: str, recomp: list, summary: dict):
         cats = ["全体", "頭側予測", "尾側予測"]
         ax1_title = "(a) テスト MRR"
         ax1_ylabel = "テスト MRR"
-        ax2_title = "(b) ペア幾何平均比（95% 信頼区間）"
-        ax2_xlabel = "テスト MRR 比（12 ペア）"
+        ax2_title = "(b) ペア幾何平均比（12 シードの最小～最大）"
+        ax2_xlabel = "テスト MRR 比 [%]"
         comp_defs = [
             ("提案手法②／従来手法", "M10-GPU/A", "#0D9488"),
             ("提案手法③／従来手法", "M11-GPU/A", "#2563EB"),
@@ -80,8 +79,8 @@ def make_fig4_1(lang: str, recomp: list, summary: dict):
         cats = ["Overall", "Head", "Tail"]
         ax1_title = "(a) Test MRR"
         ax1_ylabel = "Test MRR"
-        ax2_title = "(b) Paired Geometric Mean Ratios (95% CI)"
-        ax2_xlabel = "Test MRR Ratio (12 Pairs)"
+        ax2_title = "(b) Paired Mean Ratios (Min–Max, 12 Seeds)"
+        ax2_xlabel = "Test MRR Ratio [%]"
         comp_defs = [
             ("Proposed 2 / Conv.", "M10-GPU/A", "#0D9488"),
             ("Proposed 3 / Conv.", "M11-GPU/A", "#2563EB"),
@@ -126,38 +125,32 @@ def make_fig4_1(lang: str, recomp: list, summary: dict):
     ax1.spines["right"].set_visible(False)
     ax1.legend(prop=fp(lang, 8.0), loc="upper left", frameon=True, framealpha=0.92, ncol=2)
 
-    # Compute M00/A paired CI cleanly from E tasks
-    ea = {x["task"]["seed"]: x["metrics"]["overall"]["mrr"] for x in e_tasks if x["task"]["group"] == "A"}
-    em0 = {x["task"]["seed"]: x["metrics"]["overall"]["mrr"] for x in e_tasks if x["task"]["group"] == "M00"}
-    logs = [math.log(em0[s] / ea[s]) for s in sorted(ea)]
-    t95 = 2.200985160082949
-    se = statistics.stdev(logs) / math.sqrt(len(logs))
-    m00_a = {
-        "geometric_mean": math.exp(statistics.mean(logs)),
-        "ci95": [math.exp(statistics.mean(logs) - t95 * se), math.exp(statistics.mean(logs) + t95 * se)],
-    }
+    # Per-seed overall test MRR, for the paired ratios in panel (b)
+    mrr = {g: {x["task"]["seed"]: x["metrics"]["overall"]["mrr"] for x in e_tasks if x["task"]["group"] == g}
+           for g in g_order}
 
     y = np.arange(len(comp_defs))[::-1]
-    ax2.axvline(1.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
+    ax2.axvline(100.0, color="#64748B", linestyle="--", linewidth=1.1, zorder=1)
     for idx, (lbl, key, col) in enumerate(comp_defs):
-        row = m00_a if key == "M00/A" else summary["quality"][key]
-        gm = row["geometric_mean"]
-        lo, hi = row["ci95"]
+        num, den = key.split("/")
+        ratios = [100 * mrr[num][s] / mrr[den][s] for s in sorted(mrr[den])]
+        gm = statistics.geometric_mean(ratios)
+        lo, hi = min(ratios), max(ratios)
         yi = y[idx]
         ax2.errorbar(
             gm, yi, xerr=[[gm - lo], [hi - gm]], fmt="o", color=col,
             ecolor=col, elinewidth=2.0, capsize=4, markersize=6.0, zorder=4
         )
-        txt_x = hi + 0.006 if gm < 1.04 else lo - 0.006
-        ha = "left" if gm < 1.04 else "right"
+        txt_x = hi + 0.6 if gm < 104 else lo - 0.6
+        ha = "left" if gm < 104 else "right"
         ax2.text(
-            txt_x, yi, f"{gm:.4f}\n[{lo:.4f}, {hi:.4f}]",
+            txt_x, yi, f"{gm:.2f}%\n({lo:.2f}–{hi:.2f})",
             va="center", ha=ha, fontproperties=fp(lang, 7.6), color="#0F172A"
         )
 
     ax2.set_yticks(y)
     ax2.set_yticklabels([c[0] for c in comp_defs], fontproperties=fp(lang, 8.6))
-    ax2.set_xlim(0.895, 1.115)
+    ax2.set_xlim(89.5, 111.5)
     ax2.set_xlabel(ax2_xlabel, fontproperties=fp(lang, 9.5))
     ax2.set_title(ax2_title, fontproperties=fp(lang, 9.8, "bold"), pad=8)
     ax2.grid(axis="x", linestyle="--", alpha=0.45, zorder=0)

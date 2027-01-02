@@ -49,7 +49,7 @@ To eliminate interference from synchronization barriers during throughput measur
   \item Stage-Synchronized Step Breakdown (36 runs): All six methods were profiled in separate processes across 6 independent seeds (541--546) with GPU synchronization barriers before and after negative generation, H2D transfer, forward/loss, backward pass, and optimizer update, aggregating full batches (54 per epoch) and the short batch (1 per epoch) separately.
 \end{enumerate}
 
-Within each paired seed, initial embedding weights and per-epoch positive mini-batch orders were strictly matched across methods. For primary accuracy and speed comparisons, we formed per-seed ratios and report their paired geometric mean over the 12 seeds. For accuracy comparisons, we also report two-sided 95\% $t$-confidence intervals ($df = 11$) computed on the natural-log scale and exponentiated back. For speed, we report the standard deviation of the epoch time. The primary accuracy comparison, fixed before the evaluation, is between Proposed Method~3, which had the highest mean validation MRR in the factorial experiment, and the conventional method. The accuracy comparison between Proposed Method~2 and the conventional method is a secondary comparison that was also specified in advance. The speed ratios between Proposed Method~2 and the conventional method and between Proposed Methods~3 and~2 were computed with the same procedure after the results were finalized.
+Within each paired seed, initial embedding weights and per-epoch positive mini-batch orders were strictly matched across methods. For primary accuracy and speed comparisons, we formed per-seed ratios and report their paired geometric mean over the 12 seeds. For accuracy comparisons, we also report the minimum and maximum ratios over the 12 seeds. For speed, we report the standard deviation of the epoch time. The primary accuracy comparison, fixed before the evaluation, is between Proposed Method~3, which had the highest mean validation MRR in the factorial experiment, and the conventional method. The accuracy comparison between Proposed Method~2 and the conventional method is a secondary comparison that was also specified in advance. The speed ratios between Proposed Method~2 and the conventional method and between Proposed Methods~3 and~2 were computed with the same procedure after the results were finalized.
 
 Separately from these four stages, we conducted a supplementary experiment on the link prediction accuracy of Proposed Method~2 (CPU). It used the same settings as Stages~1 and~2 and the same 12 seeds (501--512), with 12 training runs and 12 test evaluations under an independently frozen protocol. Initial parameters and positive mini-batch orders were matched to those of the conventional method and Proposed Method~2 (GPU).
 
@@ -61,7 +61,7 @@ Across the main and supplementary experiments, interference from external proces
 \subsection{Overall, Head, and Tail Test Accuracy}
 \label{subsec:ch4_test_accuracy}
 
-Table~\ref{tab:ch4_test_metrics} reports the 12-seed arithmetic means on the official FB15k-237 test set. Figure~\ref{fig:ch4_test_mrr_head_tail}(a) visualizes overall, head, and tail test MRR (mean $\pm$ SD), and Figure~\ref{fig:ch4_test_mrr_head_tail}(b) shows the primary paired geometric mean ratios with two-sided 95\% confidence intervals.
+Table~\ref{tab:ch4_test_metrics} reports the 12-seed arithmetic means on the official FB15k-237 test set. Figure~\ref{fig:ch4_test_mrr_head_tail}(a) visualizes overall, head, and tail test MRR (mean $\pm$ SD), and Figure~\ref{fig:ch4_test_mrr_head_tail}(b) shows the primary paired geometric mean ratios with the min--max range over the 12 seeds.
 
 \begin{table}[tb]
   \centering
@@ -98,27 +98,27 @@ Table~\ref{tab:ch4_test_metrics} reports the 12-seed arithmetic means on the off
   \label{fig:ch4_test_mrr_head_tail}
 \end{figure}
 
-Three findings stand out from Table~\ref{tab:ch4_test_metrics} and Figure~\ref{fig:ch4_test_mrr_head_tail}. First, Proposed Method~2 (GPU) achieves an overall test MRR of 0.319066 (SD 0.000932), closely matching the conventional method's 0.319469 (SD 0.001132), with nearly identical Hits@1 (0.2191 vs.\ 0.2198), Hits@3 (0.3598 vs.\ 0.3599), and Hits@10 (0.5160 vs.\ 0.5164). Second, Proposed Method~1 (GPU) drops to 0.293104 across all 12 seeds (paired geometric mean ratio 0.9175 vs.\ conventional, 95\% CI $[0.9143, 0.9206]$, an 8.25\% drop), confirming the preliminary degradation observed in Chapter~\ref{ch:method}; switching solely from Proposed Method~1 to Proposed Method~2 on the identical GPU path restores test MRR by +8.86\%. Third, breaking down head and tail queries reveals an asymmetry: under Proposed Method~1, head MRR drops by 5.61\% (0.2263 $\rightarrow$ 0.2136) whereas tail MRR drops more, by 9.70\% (0.4126 $\rightarrow$ 0.3726). Proposed Method~2 restores both head (0.2264) and tail (0.4117) accuracy to the conventional level. Chapter~\ref{ch:discussion} investigates the link between this asymmetric drop and self-adversarial weight allocation.
+Three findings stand out from Table~\ref{tab:ch4_test_metrics} and Figure~\ref{fig:ch4_test_mrr_head_tail}. First, Proposed Method~2 (GPU) achieves an overall test MRR of 0.319066 (SD 0.000932), closely matching the conventional method's 0.319469 (SD 0.001132), with nearly identical Hits@1 (0.2191 vs.\ 0.2198), Hits@3 (0.3598 vs.\ 0.3599), and Hits@10 (0.5160 vs.\ 0.5164). Second, Proposed Method~1 (GPU) drops to 0.293104 across all 12 seeds (on average 91.75\% of the conventional method, ranging from 90.95\% to 92.59\% over the 12 seeds, an 8.25\% drop), confirming the preliminary degradation observed in Chapter~\ref{ch:method}; switching solely from Proposed Method~1 to Proposed Method~2 on the identical GPU path restores test MRR by +8.86\%. Third, breaking down head and tail queries reveals an asymmetry: under Proposed Method~1, head MRR drops by 5.61\% (0.2263 $\rightarrow$ 0.2136) whereas tail MRR drops more, by 9.70\% (0.4126 $\rightarrow$ 0.3726). Proposed Method~2 restores both head (0.2264) and tail (0.4117) accuracy to the conventional level. Chapter~\ref{ch:discussion} investigates the link between this asymmetric drop and self-adversarial weight allocation.
 
 \subsection{Impact of Deduplication, Learning Curves, and Cross-Seed Stability}
 \label{subsec:ch4_dedup_stability}
 
-Table~\ref{tab:ch4_paired_quality} summarizes the five primary paired test MRR ratios with 95\% confidence intervals. For 1,000-epoch validation MRR trajectories (12-seed mean $\pm$ SD), Figure~\ref{fig:ch4_val_curves}(a) plots progress against epoch count and Figure~\ref{fig:ch4_val_curves}(b) plots progress against elapsed wall-clock time including periodic validation.
+Table~\ref{tab:ch4_paired_quality} summarizes the five primary paired test MRR ratios with the min--max range over the 12 seeds. For 1,000-epoch validation MRR trajectories (12-seed mean $\pm$ SD), Figure~\ref{fig:ch4_val_curves}(a) plots progress against epoch count and Figure~\ref{fig:ch4_val_curves}(b) plots progress against elapsed wall-clock time including periodic validation.
 
 \begin{table}[tb]
   \centering
-  \caption{Paired geometric mean ratios and two-sided 95\% confidence intervals for overall test MRR (12 pairs).}
+  \caption{Overall test MRR ratios (mean and min--max over 12 seeds).}
   \label{tab:ch4_paired_quality}
   \small
-  \begin{tabular}{@{}lrrp{4.8cm}@{}}
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Comparison (Num.\ / Denom.) & Geom.\ Ratio & 95\% CI & Interpretation \\
+    Comparison (Num.\ / Denom.) & Mean [\%] & Min--Max [\%] & Seeds Num.\ $>$ Denom. \\
     \midrule
-    Proposed Method~2 (GPU) / Conventional (CPU) & \textbf{0.9987} & $[0.9958,\ 1.0017]$ & Very small difference from conventional \\
-    Proposed Method~3 (GPU) / Conventional (CPU) & 1.0003 & $[0.9980,\ 1.0027]$ & Very small difference from conventional \\
-    Proposed~3 (GPU) / Proposed~2 (GPU) & 1.0016 & $[0.9987,\ 1.0045]$ & +0.16\% point est., spans 1.0 (no clear gain) \\
-    Proposed Method~2 (GPU) / Proposed Method~1 (GPU) & \textbf{1.0886} & $[1.0853,\ 1.0918]$ & +8.86\% recovery via single-direction rule \\
-    Proposed Method~3 (GPU) / Proposed Method~1 (GPU) & 1.0903 & $[1.0870,\ 1.0936]$ & +9.03\% recovery via single-direction rule \\
+    Proposed Method~2 (GPU) / Conventional (CPU) & \textbf{99.87} & 98.85--100.35 & 5 \\
+    Proposed Method~3 (GPU) / Conventional (CPU) & 100.03 & 99.43--100.80 & 6 \\
+    Proposed Method~3 (GPU) / Proposed Method~2 (GPU) & 100.16 & 99.66--100.87 & 5 \\
+    Proposed Method~2 (GPU) / Proposed Method~1 (GPU) & \textbf{108.86} & 107.98--109.45 & 12 \\
+    Proposed Method~3 (GPU) / Proposed Method~1 (GPU) & 109.03 & 107.97--109.98 & 12 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -130,11 +130,11 @@ Table~\ref{tab:ch4_paired_quality} summarizes the five primary paired test MRR r
   \label{fig:ch4_val_curves}
 \end{figure}
 
-As Table~\ref{tab:ch4_paired_quality} confirms, the Proposed Method~2 to Conventional paired geometric mean ratio is 0.9987 (95\% CI $[0.9958, 1.0017]$). Because the ratio is very close to 1 and the interval is narrow, the accuracy of Proposed Method~2 is almost unchanged from that of the conventional method. Comparing Proposed Method~3 (overall MRR 0.319577, ratio 1.0003 vs.\ conventional) against Proposed Method~2 yields a ratio of 1.0016 ($[0.9987, 1.0045]$), which spans 1.0 and provides no statistically clear additional accuracy gain across 12 seeds---consistent with the Chapter~\ref{ch:method} ablation main effect (1.0011).
+As Table~\ref{tab:ch4_paired_quality} confirms, the test MRR of Proposed Method~2 is on average 99.87\% of that of the conventional method (ranging from 98.85\% to 100.35\% over the 12 seeds) and is thus almost unchanged. Proposed Method~3 (overall MRR 0.319577, 100.03\% of the conventional method) is on average 100.16\% of Proposed Method~2 (ranging from 99.66\% to 100.87\%). However, it exceeded Proposed Method~2 in only 5 of the 12 seeds, so deduplication provides no consistent accuracy gain. This is consistent with the factorial experiment in Chapter~\ref{ch:method} (main effect 1.0011).
 
-Across individual seeds, Conventional (0.318172--0.321598), Proposed~2 (0.317639--0.320500), and Proposed~3 (0.318200--0.321326) all cluster tightly with zero overlap against Proposed~1 (0.290581--0.295189). Figure~\ref{fig:ch4_val_curves}(a) further verifies that the validation MRR curves of Proposed Methods~2 and~3 closely follow the conventional optimization trajectory from epoch 10 through epoch 1,000. The paired geometric mean ratio of the best validation MRR of Proposed Method~2 to that of the conventional method is 0.9983 (95\% CI $[0.9968, 0.9997]$), a small difference of about 0.17\%. Note that validation MRR is lower than test MRR because positive examples in the test data are not filtered out during validation.
+Across individual seeds, Conventional (0.318172--0.321598), Proposed~2 (0.317639--0.320500), and Proposed~3 (0.318200--0.321326) all cluster tightly with zero overlap against Proposed~1 (0.290581--0.295189). Figure~\ref{fig:ch4_val_curves}(a) further verifies that the validation MRR curves of Proposed Methods~2 and~3 closely follow the conventional optimization trajectory from epoch 10 through epoch 1,000. The best validation MRR of Proposed Method~2 is on average 99.83\% of that of the conventional method (ranging from 99.55\% to 100.27\% over the 12 seeds), a small difference of about 0.17\%. Note that validation MRR is lower than test MRR because positive examples in the test data are not filtered out during validation.
 
-Finally, the supplementary experiment described in Section~\ref{subsec:ch4_protocol} tested whether the execution environment of negative sampling affects accuracy under an identical sampling rule. Proposed Method~2 (CPU) attained an overall test MRR of 0.319309 (12-seed mean), and the paired geometric mean ratio of the GPU version to the CPU version was 0.9992 (95\% CI $[0.9971, 1.0014]$). The ratio is very close to 1 and the interval is narrow. For Proposed Method~2 as well, executing negative sampling on the CPU or the GPU is therefore considered to have no material effect on link prediction accuracy.
+Finally, the supplementary experiment described in Section~\ref{subsec:ch4_protocol} tested whether the execution environment of negative sampling affects accuracy under an identical sampling rule. Proposed Method~2 (CPU) attained an overall test MRR of 0.319309 (12-seed mean), and the GPU version attained on average 99.92\% of the CPU version (ranging from 99.51\% to 100.51\% over the 12 seeds). The difference between the two is very small. For Proposed Method~2 as well, executing negative sampling on the CPU or the GPU is therefore considered to have no material effect on link prediction accuracy.
 
 \section{Training Efficiency and Bottleneck Shift}
 \label{sec:ch4_efficiency}
@@ -262,6 +262,6 @@ Crucially, accelerating negative sampling exposes a structural bottleneck shift:
 \section{Summary}
 \label{sec:ch4_summary}
 
-This chapter quantitatively evaluated Proposed Method~2 in comparative experiments using 12 independent paired seeds on FB15k-237 with TransE, directly answering Research Question~2. In link prediction accuracy, Proposed Method~2 achieved a paired test MRR geometric mean ratio of 0.9987 ($[0.9958, 1.0017]$) relative to the conventional method, preserving both head and tail accuracy while nearly eliminating the 8.25\% overall (9.70\% tail) drop seen under Proposed Method~1 (+8.86\% recovery). Enforcing within-positive deduplication added +21.98\% epoch time without demonstrating clear accuracy gain (ratio 1.0016, $[0.9987, 1.0045]$), indicating that Proposed Method~2 offers the better practical trade-off.
+This chapter quantitatively evaluated Proposed Method~2 in comparative experiments using 12 independent paired seeds on FB15k-237 with TransE, directly answering Research Question~2. In link prediction accuracy, Proposed Method~2 achieved on average 99.87\% of the conventional method's overall test MRR, preserving both head and tail accuracy while nearly eliminating the 8.25\% overall (9.70\% tail) drop seen under Proposed Method~1 (+8.86\% recovery). Enforcing within-positive deduplication added +21.98\% epoch time without a consistent accuracy gain (it exceeded Proposed Method~2 in only 5 of the 12 seeds), indicating that Proposed Method~2 offers the better practical trade-off.
 
 In training efficiency, Proposed Method~2 accelerated full-epoch training by 8.44$\times$ over the conventional synchronous reference (25.242\,s $\rightarrow$ 2.992\,s) and 3.55$\times$ over its rule-matched CPU counterpart, compressing full-batch negative generation from 414.730\,ms to 7.074\,ms. Even against a saturated multi-process \texttt{DataLoader} baseline with 8--10 workers, it remained 1.39$\times$--1.49$\times$ faster with zero extra CPU workers, recovering $\sim$78\%--82\% of the theoretical Amdahl headroom above the $\sim$2.65\,s GPU compute floor. Total wall-clock time including periodic validation dropped 4.86$\times$ (8.070\,h $\rightarrow$ 1.659\,h), exposing fixed-frequency validation ($\sim$46.24\%) as the next bottleneck. Chapter~\ref{ch:discussion} analyzes the self-adversarial weight distribution behind the asymmetric tail drop and discusses related work, scope, and limitations.
