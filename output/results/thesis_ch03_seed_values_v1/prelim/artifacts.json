@@ -1,0 +1,70 @@
+{
+  "FINAL_REPORT.md": {
+    "bytes": 2523,
+    "sha256": "4eb26153391bfaa1594698b7e1f8089f5741e76f20dc9315861c308f420d597b"
+  },
+  "REPORT.md": {
+    "bytes": 430,
+    "sha256": "e6f36badbbc785c4836b25677dc562c793cca122ece72efb4f2ccc0e17edf9c6"
+  },
+  "REPRODUCE.py": {
+    "bytes": 9157,
+    "sha256": "98c2459df9fc8ef82d715140757bb88bca1ea93ee980dbea71eb2c609838c64b"
+  },
+  "VERIFY_RESULTS.py": {
+    "bytes": 6992,
+    "sha256": "762abe1ea56e6a6ad10a00edc96cab8865b1bc7419cd9531c4ce5a4b3ce9b062"
+  },
+  "group_summary.csv": {
+    "bytes": 2866,
+    "sha256": "02e9daf4fce8cfec17992ced173b664fc0e913fc0082077fc70f4bd9bab609cb"
+  },
+  "paired_quality_ratios.csv": {
+    "bytes": 624,
+    "sha256": "309ec59f9e095997c2c7ad10b47aab5d98fe8aa4ffc0dc423e104001513ad516"
+  },
+  "paired_quality_ratios.png": {
+    "bytes": 38099,
+    "sha256": "92dadd06791ce8cc647373dc3679eda74da9c1b656885e7480d773868220e1bc"
+  },
+  "paired_quality_ratios.svg": {
+    "bytes": 28612,
+    "sha256": "f8b5f0f105d63181cfae6175054baae904fc172d7ba0732d3926b530fe72c452"
+  },
+  "quality_by_seed.csv": {
+    "bytes": 3479,
+    "sha256": "41f704da7339c24835865eeff3075e48bc2f3e144edd070110c134d27391ed6e"
+  },
+  "summary.json": {
+    "bytes": 37857,
+    "sha256": "2de16160ecf1c496c10571968e399f3ba1506ffcef17ea5629395e0f0751c03e"
+  },
+  "test_mrr_by_direction.png": {
+    "bytes": 60222,
+    "sha256": "2c923198e7e5c3f0f315f8433e025e7984dc349bb44b680310691a0dd9ef62f6"
+  },
+  "test_mrr_by_direction.svg": {
+    "bytes": 47227,
+    "sha256": "f0ac1498390afb9ff8516ffe0ba17e8d1d0695c1356aad9afa248dd9109991a5"
+  },
+  "validation_vs_training_time.png": {
+    "bytes": 128193,
+    "sha256": "bbdd41b08b47a23a081e3afec5dd98457c6ad4c52de18949d0ab37f47a60b221"
+  },
+  "validation_vs_training_time.svg": {
+    "bytes": 71317,
+    "sha256": "089cf6145c06b2991ba7789edac30fda29c313c421c3d4052908215c824277d1"
+  },
+  "validation_vs_wall_time.png": {
+    "bytes": 134732,
+    "sha256": "e6f38c5bcb23cdee4b07d7391430e49caea03b41c5b0a9e6684f0a6c5e5efd8a"
+  },
+  "validation_vs_wall_time.svg": {
+    "bytes": 71757,
+    "sha256": "6d08223207e8d240bddb739e47444bc211e300875d918cb5df87dbce281e68d0"
+  },
+  "verification-final.json": {
+    "bytes": 990,
+    "sha256": "14427c91e3069775adec11cc78774b6e6661f7c4b96c32df835c4b4d1898508c"
+  }
+}
